@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!50!black,citecolor=teal!50!black,urlcolor=teal!50!black]{hyperref}
+\hypersetup{pdftitle={How much does periodic restart save a team of Brownian searchers?},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ud}{\,\mathrm d}
+\DeclareMathOperator{\erf}{erf}
+\raggedbottom
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{center}
+ {\LARGE\bfseries How much does periodic restart save\\[2pt] a team of Brownian searchers?\par}
+ \vspace{8pt}
+ {\small Working manuscript \enspace$\cdot$\enspace 1 December 2026}
+\end{center}
+\begin{abstract}
+Consider \(N\) independent Brownian searchers starting a common distance \(x_0\)
+from an absorbing target on the line. If all have missed the target after a
+fixed time, the entire team starts afresh. We prove that the mean time to the
+first hit has a unique finite minimizing period for every finite \(N\). We
+determine the period and the fractional gain over free diffusion, including
+its prefactor. In units \(x_0^2/(4D)\), write \(\mu_N\) for the unreset team
+mean and \(b_N=N\mu_N/2\). The optimal period is \(b_N-2/3+O(1/b_N)\).
+The fractional gain is asymptotic to \((2/N)[4/(\pi b_N)]^{N/2}\).
+It is strictly positive yet only \(7.36\times10^{-23}\) for 50 searchers.
+The proof links the decreasing side of the first-passage hazard rate to a
+tail integral that can be computed accurately even when subtracting the
+two means loses all significant digits.
+\end{abstract}
+
+\section{A minimum on the nearly flat part of the curve}
+The first of many free Brownian particles typically finds a fixed target on a
+time scale proportional to \(1/\log N\) \cite{lawley}. A common periodic reset can
+therefore affect a very small subset of search histories. Bhat, De Bacco and
+Redner derived the exact mean for this protocol and described a nearly flat
+large-\(N\) curve (Sec.~5.1.2 and Fig.~7 of Ref.~\cite{bhat}). For exponential
+reset clocks, separately or jointly applied, there are finite critical walker
+numbers \cite{biroli}. We calculate the location and depth of the minimum for the
+common periodic clock.
+
+The generator of each searcher is \(D\partial_{xx}\), the target is at zero
+and the particles start at \(x_0>0\). A reset after a failed attempt is
+instantaneous, returns every particle to \(x_0\), and renews all paths.
+The search ends at the first hit by any particle. All times below are in units
+\(t_b=x_0^2/(4D)\). By the reflection principle a single walker survives up to
+time \(t\) with probability \(q(t)=\erf(1/\sqrt t)\). Define
+\begin{equation}
+ S(t)=q(t)^N,\quad F(t)=1-S(t),\quad A(t)=\int_0^t S(u)\ud u,\qquad
+ M(t)=\frac{A(t)}{F(t)}. \label{eq:renew}
+\end{equation}
+Here \(M(t)\) is the mean completion time under repeated timeout \(t\). Equation
+\eqref{eq:renew} is the renewal formula of Ref.~\cite{bhat}. The free mean
+\(\mu_N=\int_0^\infty S(u)\ud u\) is finite exactly for \(N>2\).
+For fixed \(N>2\), \(S(t)\sim(2/\sqrt\pi)^N t^{-N/2}\) implies
+\[
+  M(t)-\mu_N\sim-\frac{(2/\sqrt\pi)^N}{N/2-1}\,t^{\,1-N/2}.
+\]
+Sufficiently late restarts thus improve the mean, as also follows from the slow
+restart criterion of Eliazar and Reuveni \cite{eliazar}. The large-\(N\)
+optimum requires uniform estimates with the period growing with \(N\).
+
+\section{A unique optimal period}
+\begin{theorem}
+For every integer \(N\ge1\), \(M\) strictly decreases and then strictly
+increases, with a single finite minimizer \(t_N\). When \(N>2\),
+\(M(t_N)<\mu_N\). When \(N=1,2\), every finite positive period has finite mean.
+\end{theorem}
+\begin{proof}
+Set \(z=1/t\) and
+\begin{equation}
+ J(z)=\int_0^1 e^{-z y^2}\ud y,\quad I(z)=e^zJ(z),\quad
+ H(t)=-\frac{S'(t)}{S(t)}=\frac{N}{2tI(1/t)},\quad L(t)=1/H(t).
+ \label{eq:hazard}
+\end{equation}
+Indeed \(q(t)=2J(1/t)/\sqrt{\pi t}\). The maximum of \(H\) is unique.
+As a function of \(z\), it is proportional to \(z/I(z)\) whose log derivative
+has the sign of \(1-zI'(z)/I(z)\). Under density proportional to
+\(e^{z(1-y^2)}\) on \([0,1]\), \(I'/I\) is the mean of \(1-y^2\), positive
+and increasing because its derivative is a variance. Thus \(zI'/I\) increases
+from zero to infinity. In time coordinates \(H\) rises from zero to its maximum
+and falls back to zero.
+
+The derivative of \(M\) has the sign of \(K=F-HA\), and \(K'=-H'A\).
+Since \(K(0+)=0\), \(K\) is strictly negative up to the hazard maximum and then
+increases strictly. At infinity \(HA\to0\), since \(H\sim N/(2t)\) and
+\(A(t)/t\to0\) by \(S(t)\to0\). Thus \(K\to1\) and crosses zero exactly once.
+At its zero
+\begin{equation}
+ M(t_N)=L(t_N). \label{eq:critical}
+\end{equation}
+For \(N>2\) the increasing branch tends to \(\mu_N\), which proves strict
+improvement. Finiteness at positive periods follows from \(A(t)\le t,\ F(t)>0\).
+\end{proof}
+The critical-timer condition \eqref{eq:critical} is general \cite{eliazar}.
+In the Brownian model the shape of \(H\) picks out the global optimum. A
+common positive timeout drawn independently each cycle has mean completion
+time \(\E A(T)/\E F(T)\), an \(F\)-weighted average of \(M(T)\)
+\cite{pal}. Hence among such clocks the minimizing law is concentrated at
+\(t_N\). This comparison assumes access to elapsed time and failure alone.
+
+\section{Location and depth at large \(N\)}
+\begin{theorem}\label{th:large}
+Let \(b=b_N=N\mu_N/2\) and \(G_N=(\mu_N-M(t_N))/\mu_N\). Then
+\begin{align}
+ t_N&=b-\frac23-\frac{4}{15b}+O(b^{-2}),\label{eq:location}\\
+ G_N&\sim\frac2N\left(\frac4{\pi b}\right)^{N/2}.\label{eq:gain}
+\end{align}
+In physical units the optimal period is asymptotic to \(x_0^2N/(8D\log N)\).
+An equivalent expansion at logarithmic accuracy is
+\begin{equation}
+ \log G_N=-\frac N2\log N+\frac N2\log\log N
+                     +\frac N2\log(8/\pi)+o(N).
+ \label{eq:logs}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The fastest-particle mean satisfies \(\mu_N\sim1/\log N\) \cite{lawley},
+so \(b\to\infty\) and \(N/b^2\to0\). Put \(B(t)=\int_t^\infty S(u)\ud u\).
+The bound \(q(t)\le 2/\sqrt{\pi t}\) yields, for \(t\ge b/2\),
+\[
+ S(t)\le(4/(\pi t))^{N/2},\qquad
+ B(t)\le (4/\pi)^{N/2}\,t^{1-N/2}/(N/2-1).
+\]
+Both bounds decrease faster than any inverse power of \(N\), uniformly on
+that interval. By \eqref{eq:renew},
+\(\lvert M(t)-\mu_N\rvert\le(B(t)+\mu_N S(t))/(1-S(t))\) there.
+At \(t=(1\pm\epsilon)b\) for fixed \(0<\epsilon<1/2\),
+\(H(t)M(t)\to1/(1\pm\epsilon)\). The first theorem brackets \(t_N\) between
+these times. At \(t_N\sim b\), stationarity gives
+\[
+ \frac{N}{2}M(t_N)=t_N I(1/t_N)
+ =t_N+\frac23+\frac{4}{15t_N}+O(t_N^{-2}).
+\]
+Its left side differs from \(b\) by less than any inverse power of \(N\).
+Inversion proves \eqref{eq:location}.
+
+At the optimum the exact gain admits the positive integral representation
+\begin{equation}
+ \mu_N G_N=B(t_N)-L(t_N)S(t_N)
+        =\int_{t_N}^\infty S(u)L'(u)\ud u . \label{eq:positive}
+\end{equation}
+The first equality uses \eqref{eq:renew} and \eqref{eq:critical}. The second
+follows from \((SL)'=-S+SL'\) and \(S(u)L(u)\to0\) for \(N>2\).
+Uniformly for \(u\ge t_N\), \(L'(u)=(2/N)(1+O(t_N^{-2}))\).
+Consequently \(k_N=\mu_NG_N/B(t_N)=(2/N)(1+O(b^{-2}))\).
+The identity \(B(t_N)=\mu_NG_N+\mu_N(1-G_N)S(t_N)\) gives
+\[
+ G_N=\frac{k_NS(t_N)}{1-k_N+k_NS(t_N)}
+     =\frac{2S(t_N)}{N-2}\big(1+O(b^{-2})\big).
+\]
+Finally \(\log J(1/t)=-1/(3t)+2/(45t^2)+O(t^{-3})\).
+In \(\log q(t_N)=-\tfrac12\log(\pi t_N/4)+\log J(1/t_N)\),
+the \(1/b\) terms cancel because the optimal period is shifted by \(-2/3\).
+Retaining the next term gives the sharpened expression
+\begin{equation}
+ G_N=\frac{2}{N-2}\left(\frac4{\pi b}\right)^{N/2}
+      \exp\!\left(\frac{N}{15b^2}+O(N/b^3+b^{-2})\right).
+ \label{eq:sharper}
+\end{equation}
+Since \(N/b^2\to0\), this proves \eqref{eq:gain}. Substituting
+\(\log\mu_N=-\log\log N+o(1)\) in its logarithm gives \eqref{eq:logs}.
+\end{proof}
+The exact free mean in \(b\) is important for a relative approximation of the
+gain. Substitution of the leading \(1/\log N\) formula is justified in
+\eqref{eq:logs}, where the remainder is \(o(N)\).
+
+\section{Computing the gain}
+The quantity \(1/T\) for a single free hitting time \(T\) has a
+\(\mathrm{Gamma}(1/2,1)\) law in the units used here. The inverse of the team
+time is the maximum of \(N\) copies. Its density gives an independent mean
+\[
+ \mu_N=\frac{2N}{\sqrt\pi}\int_0^\infty
+       e^{-y^2}\erf(y)^{N-1}\frac{\ud y}{y^2}.
+\]
+With \(\alpha=N/2-1>0,\ z=1/t\) and \(w=(t/u)^\alpha\), we obtain
+\[
+ \frac{B(t)}{S(t)}
+ =\frac{t}{\alpha}\int_0^1\left[\frac{J(zw^{1/\alpha})}{J(z)}\right]^N\ud w.
+\]
+Inserting
+\(L'(t/w^{1/\alpha})\) in the integrand evaluates \eqref{eq:positive} after
+factoring out \(S(t_N)\). This preserves the relative accuracy of a gain
+hundreds of orders below the working precision of the individual means.
+Direct subtraction at 105 decimal working digits independently recovers the
+\(N=100\) result to 27 relative decimal places.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\(N\)& \(\mu_N\)& \(t_N\)& \(G_N\) & Gain / leading estimate\\
+\midrule
+3    & 3.030409 & 2.000261 & \(0.379267\) & 3.838\\
+10   & 0.716249 & 2.803562 & \(1.50373\times10^{-3}\) & 1.324\\
+20   & 0.490743 & 4.172231 & \(1.63062\times10^{-7}\) & 1.180\\
+50   & 0.345091 & 7.925720 & \(7.35632\times10^{-23}\) & 1.093\\
+100  & 0.281440 & 13.38496 & \(1.42224\times10^{-54}\) & 1.057\\
+1000 & 0.174040 & 86.35005 & \(8.94822\times10^{-921}\) & 1.011\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(N=1\) the period is \(1.834011\,t_b\), or \(0.458503\,x_0^2/D\),
+consistent with the single-searcher result in Ref.~\cite{bhat}. A long common
+timer leaves typical successes untouched. It improves the small fraction of
+attempts still running at \(t_N\), and the mean saving per such attempt has
+another factor asymptotic to \(2\mu_N/N\). These two factors account for the
+flatness of the many-searcher curve.
+
+\paragraph{Research record.} The analysis and verification code were developed
+with OpenAI Codex. The reported computations are internal, deterministic
+numerical checks.
+
+\begin{thebibliography}{5}\small\setlength{\itemsep}{3pt}
+\bibitem{lawley} S.\ D.\ Lawley,
+ \href{https://doi.org/10.1103/PhysRevE.101.012413}{Universal formula for extreme first passage statistics of diffusion},
+ Phys.\ Rev.\ E \textbf{101}, 012413 (2020).
+\bibitem{bhat} U.\ Bhat, C.\ De Bacco and S.\ Redner,
+ \href{https://doi.org/10.1088/1742-5468/2016/08/083401}{Stochastic search with Poisson and deterministic resetting},
+ J.\ Stat.\ Mech.\ (2016), 083401.
+\bibitem{biroli} M.\ Biroli, S.\ N.\ Majumdar and G.\ Schehr,
+ \href{https://doi.org/10.1103/PhysRevE.107.064141}{Critical number of walkers for diffusive search processes with resetting},
+ Phys.\ Rev.\ E \textbf{107}, 064141 (2023).
+\bibitem{eliazar} I.\ Eliazar and S.\ Reuveni,
+ \href{https://doi.org/10.1088/1751-8121/abae8c}{Mean-performance of sharp restart I: Statistical roadmap},
+ J.\ Phys.\ A \textbf{53}, 405004 (2020).
+\bibitem{pal} A.\ Pal and S.\ Reuveni,
+ \href{https://doi.org/10.1103/PhysRevLett.118.030603}{First passage under restart},
+ Phys.\ Rev.\ Lett.\ \textbf{118}, 030603 (2017).
+\end{thebibliography}
+\end{document}
