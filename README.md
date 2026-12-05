@@ -48,3 +48,13 @@ tectonic --outdir output/pdf paper/collective_restart.tex
 ~~~
 
 This is an AI-assisted working manuscript. The analysis, manuscript and verification code were developed with OpenAI Codex. The analytical and numerical checks are internal. The work has yet to undergo external peer review.
+
+## Citation and automated verification
+
+[![Reproduce paper](https://github.com/R1kieL/collective-brownian-sharp-restart/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/collective-brownian-sharp-restart/actions/workflows/reproduce.yml?query=branch%3Amain)
+
+**Manuscript.** *How much does periodic restart save a team of Brownian searchers?* (2026). AI-assisted working manuscript, v0.2. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/collective-brownian-sharp-restart/blob/v0.2/output/pdf/collective_restart.pdf)
+
+**Code.** GitHub’s **Cite this repository** exports the citation for the v0.2 verification code, credited to R1kieL. The manuscript and figures carry CC BY 4.0 and the Python code carries MIT. [Machine-readable citation](CITATION.cff) · [License](LICENSE)
+
+On pushes to `main` and on pull requests, Actions checks the original renewal integral and the high-precision gain, then compiles the paper from source. It compares the extracted text and every page rendered at 96 dpi with the committed PDF. A successful run provides the rebuilt manuscript, its SHA-256 checksum and the build environment for 30 days. The versioned PDF above remains available independently of these runs.

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "Reproduction code for How much does periodic restart save a team of Brownian searchers?"
+message: >-
+  This reference credits the versioned research code. For the unsigned working
+  manuscript, use the title-first reference in the README.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.2"
+date-released: "2026-12-02"
+commit: "2fc51dffe66db991224f80536642f7f4cb5ac8c2"
+repository-code: "https://github.com/R1kieL/collective-brownian-sharp-restart"
+url: "https://github.com/R1kieL/collective-brownian-sharp-restart/tree/v0.2"
+license: MIT
+keywords:
+  - "periodic restart"
+  - "extreme first passage"
+abstract: >-
+  AI-assisted numerical verification code accompanying the working manuscript.
+  R1kieL maintains the repository. The manuscript and its original figures
+  are available under CC BY 4.0.
